@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JFest 2026 - Official Ticket Portal</title>
+    <style>
+        /* --- RESET & BASE STYLE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0d0d11;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        /* --- HERO INTRO SECTION (Ala Pesona Monggo) --- */
+        .hero-section {
+            background: linear-gradient(rgba(13, 13, 17, 0.8), rgba(13, 13, 17, 0.95)), 
+                        url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1500') no-repeat center/cover;
+            padding: 90px 20px;
+            text-align: center;
+            border-bottom: 4px solid #ff3366;
+        }
+        .hero-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            color: #ff3366;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+        }
+        .hero-section h3 {
+            font-size: 1.5rem;
+            color: #00f0ff;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .hero-section p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #e0e0e6;
+            margin-bottom: 35px;
+        }
+        .btn-pesona {
+            background: linear-gradient(45deg, #ff3366, #ff6600);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+        .btn-pesona:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.6);
+        }
+
+        /* --- CONCERT CARDS SECTION (Ala ConcertHub) --- */
+        .events-section {
+            padding: 70px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .events-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 35px;
+            border-left: 6px solid #ff3366;
+            padding-left: 15px;
+            text-transform: uppercase;
+        }
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .event-card {
+            background-color: #16161f;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #262635;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .event-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff3366;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .event-img-container {
+            position: relative;
+        }
+        .event-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .day-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #ff3366;
+            color: white;
+            padding: 6px 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .event-details {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .event-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        .event-date {
+            font-size: 0.9rem;
+            color: #00f0ff;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .lineup-box {
+            background-color: #1f1f2e;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .lineup-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .lineup-artists {
+            font-size: 1rem;
+            color: #fff;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .price-and-btn {
+            margin-top: auto;
+        }
+        .event-price {
+            color: #00ffaa;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        .btn-select {
+            display: block;
+            width: 100%;
+            background-color: #5511cc;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-select:hover {
+            background-color: #7722ff;
+        }
+
+        /* --- BOOKING FORM SECTION --- */
+        .form-section {
+            padding: 80px 20px;
+            background-color: #111116;
+        }
+        .form-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: #1a1a24;
+            padding: 45px;
+            border-radius: 15px;
+            border: 1px solid #262635;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        .form-container h2 {
+            margin-bottom: 30px;
+            text-align: center;
+            color: #ff3366;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-weight: 500;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background-color: #0d0d11;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ff3366;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 51, 102, 0.3);
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff3366, #ff6600);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* --- TICKET RESULT SECTION --- */
+        .ticket-section {
+            padding: 80px 20px;
+            max-width: 850px;
+            margin: 0 auto;
+            display: none; /* Sembunyi sampai dibeli */
+        }
+        .ticket-box {
+            background: linear-gradient(135deg, #1e0b36, #3b1103);
+            border: 2px dashed #ff3366;
+            border-radius: 20px;
+            padding: 35px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+        }
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.15);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        .ticket-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff3366;
+            letter-spacing: 1px;
+        }
+        .ticket-status {
+            background-color: #00ffaa;
+            color: #0d0d11;
+            padding: 6px 18px;
+            font-weight: bold;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .ticket-body {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        .ticket-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .ticket-info p {
+            font-size: 1.1rem;
+        }
+        .ticket-info .full-width {
+            grid-column: span 2;
+        }
+        .ticket-info span {
+            color: #999;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .ticket-info strong {
+            color: #fff;
+        }
+        .ticket-qrcode-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .ticket-qrcode {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .ticket-qrcode img {
+            width: 115px;
+            height: 115px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid #16161f;
+        }
+
+        @media (max-width: 768px) {
+            .ticket-body {
+                grid-template-columns: 1fr;
+            }
+            .ticket-qrcode-wrapper {
+                justify-self: center;
+                margin-top: 10px;
+            }
+            .ticket-info {
+                grid-template-columns: 1fr;
+            }
+            .ticket-info .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <div class="hero-container">
+            <h1>JFest</h1>
+            <h3>3 Hari Kebahagiaan Musik Tanpa Batas</h3>
+            <p>
+                Perjalanan JFest dimulai dari sebuah mimpi untuk menyatukan beragam rasa, genre, dan generasi dalam satu arena megah. Lebih dari sekadar konser, JFest adalah ruang perayaan budaya musik terbesar tempat Anda bisa berdendang, melompat, dan melepaskan emosi bersama deretan musisi terbaik tanah air. Bersiaplah mengukir sejarah baru dalam perayaan 3 hari penuh energi!
+            </p>
+            <a href="#events" class="btn-pesona">Pilih Hari Konser Anda</a>
+        </div>
+    </section>
+
+    <section class="events-section" id="events">
+        <h2>Lineup & Jadwal Harian</h2>
+        <div class="event-grid">
+            <div class="event-card">
+                <div class="event-img-container">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=600" alt="JFest Day 1" class="event-img">
+                    <div class="day-badge">DAY 1</div>
+                </div>
+                <div class="event-details">
+                    <div>
+                        <h3>JFest: Indie & Folk Vibe</h3>
+                        <div class="event-date">Jakarta • Jumat, 17 Juli 2026</div>
+                        <div class="lineup-box">
+                            <span>ARTIS GUEST STAR:</span>
+                            <div class="lineup-artists">Nadin Amizah, Hindia, Fourtwnty, Perunggu, Kunto Aji</div>
+                        </div>
+                    </div>
+                    <div class="price-and-btn">
+                        <div class="event-price">Mulai Rp450.000</div>
+                        <a href="#order-form" class="btn-select" onclick="setEvent('Triple J Fest - Day 1 (Indie & Folk)')">Pesan Tiket Day 1</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-img-container">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=600" alt="JFest Day 2" class="event-img">
+                    <div class="day-badge">DAY 2</div>
+                </div>
+                <div class="event-details">
+                    <div>
+                        <h3>JFest: Pop Star & Romance</h3>
+                        <div class="event-date">Jakarta • Sabtu, 18 Juli 2026</div>
+                        <div class="lineup-box">
+                            <span>ARTIS GUEST STAR:</span>
+                            <div class="lineup-artists">Tulus, Rizky Febian, Mahalini, Reality Club, Salma Salsabil, Juicy Luicy</div>
+                        </div>
+                    </div>
+                    <div class="price-and-btn">
+                        <div class="event-price">Mulai Rp550.000</div>
+                        <a href="#order-form" class="btn-select" onclick="setEvent('JFest - Day 2 (Pop & Romance)')">Pesan Tiket Day 2</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-img-container">
+                    <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?q=80&w=600" alt="JFest Day 3" class="event-img">
+                    <div class="day-badge">DAY 3</div>
+                </div>
+                <div class="event-details">
+                    <div>
+                        <h3>JFest: Rock & Loud Sound</h3>
+                        <div class="event-date">Jakarta • Minggu, 19 Juli 2026</div>
+                        <div class="lineup-box">
+                            <span>ARTIS GUEST STAR:</span>
+                            <div class="lineup-artists">Dewa 19, Sheila on 7, .Feast, The Changcuters, Oasis</div>
+                        </div>
+                    </div>
+                    <div class="price-and-btn">
+                        <div class="event-price">Mulai Rp600.000</div>
+                        <a href="#order-form" class="btn-select" onclick="setEvent('Triple J Fest - Day 3 (Rock & Loud)')">Pesan Tiket Day 3</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="order-form">
+        <div class="form-container">
+            <h2>Form Pembelian Tiket</h2>
+            <form id="ticketForm" onsubmit="generateTicket(event)">
+                <div class="form-group">
+                    <label for="fullName">Nama Lengkap</label>
+                    <input type="text" id="fullName" required placeholder="Masukkan nama lengkap sesuai KTP/ID">
+                </div>
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input type="email" id="email" required placeholder="namaanda@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="eventSelect">Pilih Kategori Hari (Day)</label>
+                    <select id="eventSelect" required>
+                        <option value="">-- Silakan Pilih Day Konser --</option>
+                        <option value="Triple J Fest - Day 1 (Indie & Folk)">Day 1: Nadin Amizah, Hindia, dll.</option>
+                        <option value="Triple J Fest - Day 2 (Pop & Romance)">Day 2: Tulus, Mahalini, dll.</option>
+                        <option value="Triple J Fest - Day 3 (Rock & Loud)">Day 3: Dewa 19, Sheila on 7, dll.</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ticketQty">Jumlah Tiket</label>
+                    <input type="number" id="ticketQty" min="1" max="5" value="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentSelect">Pilih Metode Pembayaran (E-Wallet)</label>
+                    <select id="paymentSelect" required>
+                        <option value="">-- Pilih E-Wallet --</option>
+                        <option value="DANA">DANA</option>
+                        <option value="GoPay">GoPay</option>
+                        <option value="OVO">OVO</option>
+                        <option value="ShopeePay">ShopeePay</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Beli Tiket Sekarang</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="ticket-section" id="ticketResult">
+        <h2 style="text-align: center; margin-bottom: 30px; color: #00ffaa;">✓ Tiket Berhasil Diterbitkan!</h2>
+        
+        <div class="ticket-box">
+            <div class="ticket-header">
+                <div class="ticket-logo">JFEST</div>
+                <div class="ticket-status">E-TICKET SECURED</div>
+            </div>
+            <div class="ticket-body">
+                <div class="ticket-info">
+                    <div class="full-width">
+                        <span>PILIHAN KONSUR / DAY</span>
+                        <strong id="t-event" style="color: #ff3366; font-size: 1.2rem;">-</strong>
+                    </div>
+                    <div class="full-width">
+                        <span>NAMA PEMEGANG TIKET</span>
+                        <strong id="t-name">-</strong>
+                    </div>
+                    <div>
+                        <span>JUMLAH TIKET</span>
+                        <strong id="t-qty">-</strong>
+                    </div>
+                    <div>
+                        <span>KODE BOOKING</span>
+                        <strong id="t-code" style="color: #00f0ff;">-</strong>
+                    </div>
+                </div>
+                <div class="ticket-qrcode-wrapper">
+                    <div class="ticket-qrcode">
+                        <img id="t-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TripleJFestTicket" alt="QR Code">
+                    </div>
+                    <span style="font-size: 0.75rem; margin-top: 8px; color: #aaa;">Scan saat masuk</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 JFest Indonesia. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Fungsi otomatis ganti pilihan dropdown form pas pencet tombol tiket di card atas
+        function setEvent(eventName) {
+            document.getElementById('eventSelect').value = eventName;
+        }
+
+        // Fungsi memproses form dan mengenerate e-tiket asli
+        function generateTicket(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('fullName').value;
+            const eventChosen = document.getElementById('eventSelect').value;
+            const qty = document.getElementById('ticketQty').value;
+            
+            // Bikin kode acak unik untuk tiket
+            const randomBookingCode = "TJF-" + Math.floor(100000 + Math.random() * 900000);
+
+            // Tembak data ke dalam template e-tiket di bawah
+            document.getElementById('t-name').innerText = name;
+            document.getElementById('t-event').innerText = eventChosen;
+            document.getElementById('t-qty').innerText = qty + " Pax";
+            document.getElementById('t-code').innerText = randomBookingCode;
+
+            // Update isi QR Code dinamis agar membawa data pembeli
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Nama:${encodeURIComponent(name)}|Event:${encodeURIComponent(eventChosen)}|Code:${randomBookingCode}`;
+            document.getElementById('t-qr').src = qrUrl;
+
+            // Buka display section tiketnya
+            const ticketSection = document.getElementById('ticketResult');
+            ticketSection.style.display = 'block';
+
+            // Scroll mulus langsung ke area tiket
+            ticketSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
